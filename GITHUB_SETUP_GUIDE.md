@@ -1,11 +1,11 @@
 # GitHub 管理设置指南 - 疾病防控系统
-
+# 这是我的防疫助手项目
 ## 🎯 准备工作
 
 ### 1. 确认信息
-- **GitHub用户名**：`YOUR_GITHUB_USERNAME`（替换为你的实际用户名）
+- **GitHub用户名**：`XingYeeeeee`
 - **仓库名称**：`disease-control-system`（建议，可自定义）
-- **仓库类型**：公开（Public）或私有（Private）
+- **仓库类型**：公开（Public）
 
 ### 2. 检查Git安装
 ```bash
@@ -13,10 +13,10 @@ git --version
 # 应该显示：git version 2.x.x
 ```
 
-### 3. 配置Git用户信息（如果尚未配置）
+### 3. 配置Git用户信息
 ```bash
-git config --global user.name "你的姓名"
-git config --global user.email "你的邮箱@example.com"
+git config --global user.name "XingYe"
+git config --global user.email "494889600@qq.com"
 ```
 
 ---

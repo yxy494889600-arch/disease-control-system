@@ -1,0 +1,72 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.DiseaseRiskMapper">
+
+    <select id="selectAll" resultType="com.example.entity.DiseaseRisk">
+        select disease_risk.*, user.name as userName from `disease_risk`
+        left join user on disease_risk.user_id = user.id
+        <where>
+            <if test="userName != null"> and user.name like concat('%', #{userName}, '%')</if>
+            <if test="status != null"> and disease_risk.status = #{status}</if>
+            <if test="userId != null"> and disease_risk.user_id = #{userId}</if>
+        </where>
+    </select>
+
+    <delete id="deleteById">
+        delete from `disease_risk`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.DiseaseRisk" useGeneratedKeys="true">
+        insert into `disease_risk`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="content != null">content,</if>
+            <if test="address != null">address,</if>
+            <if test="time != null">time,</if>
+            <if test="status != null">status,</if>
+            <if test="checkName != null">check_name,</if>
+            <if test="note != null">note,</if>
+            <if test="checkTime != null">check_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="content != null">#{content},</if>
+            <if test="address != null">#{address},</if>
+            <if test="time != null">#{time},</if>
+            <if test="status != null">#{status},</if>
+            <if test="checkName != null">#{checkName},</if>
+            <if test="note != null">#{note},</if>
+            <if test="checkTime != null">#{checkTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.DiseaseRisk">
+        update `disease_risk`
+        <set>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="address != null">
+                address = #{address},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="checkName != null">
+                check_name = #{checkName},
+            </if>
+            <if test="note != null">
+                note = #{note},
+            </if>
+            <if test="checkTime != null">
+                check_time = #{checkTime},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

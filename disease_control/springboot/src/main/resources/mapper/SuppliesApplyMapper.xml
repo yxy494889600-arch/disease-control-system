@@ -1,0 +1,73 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.SuppliesApplyMapper">
+
+    <select id="selectAll" resultType="com.example.entity.SuppliesApply">
+        select supplies_apply.*, user.name as userNamee, supplies.name as suppliesName from `supplies_apply`
+        left join user on supplies_apply.user_id = user.id
+        left join supplies on supplies_apply.supplies_id = supplies.id
+        <where>
+            <if test="applyTime != null"> and supplies_apply.apply_time like concat('%', #{applyTime}, '%')</if>
+            <if test="userNamee != null"> and user.name like concat('%', #{userNamee}, '%')</if>
+            <if test="applyTime != null"> and supplies_apply.apply_time like concat('%', #{applyTime}, '%')</if>
+            <if test="status != null"> and supplies_apply.status = #{status}</if>
+            <if test="userId != null"> and supplies_apply.user_id = #{userId}</if>
+        </where>
+    </select>
+
+    <delete id="deleteById">
+        delete from `supplies_apply`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.SuppliesApply" useGeneratedKeys="true">
+        insert into `supplies_apply`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="suppliesId != null">supplies_id,</if>
+            <if test="num != null">num,</if>
+            <if test="reason != null">reason,</if>
+            <if test="address != null">address,</if>
+            <if test="applyTime != null">apply_time,</if>
+            <if test="status != null">status,</if>
+            <if test="username != null">username,</if>
+            <if test="note != null">note,</if>
+            <if test="checkTime != null">check_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="suppliesId != null">#{suppliesId},</if>
+            <if test="num != null">#{num},</if>
+            <if test="reason != null">#{reason},</if>
+            <if test="address != null">#{address},</if>
+            <if test="applyTime != null">#{applyTime},</if>
+            <if test="status != null">#{status},</if>
+            <if test="username != null">#{username},</if>
+            <if test="note != null">#{note},</if>
+            <if test="checkTime != null">#{checkTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.SuppliesApply">
+        update `supplies_apply`
+        <set>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="username != null">
+                username = #{username},
+            </if>
+            <if test="note != null">
+                note = #{note},
+            </if>
+            <if test="checkTime != null">
+                check_time = #{checkTime},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

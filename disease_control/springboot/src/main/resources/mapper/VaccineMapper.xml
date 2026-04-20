@@ -1,0 +1,71 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.VaccineMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Vaccine">
+        select vaccine.*, vaccine_type.name as typeName from `vaccine`
+        left join vaccine_type on vaccine.type_id = vaccine_type.id
+        <where>
+            <if test="name != null"> and vaccine.name like concat('%', #{name}, '%')</if>
+        </where>
+    </select>
+
+    <delete id="deleteById">
+        delete from `vaccine`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Vaccine" useGeneratedKeys="true">
+        insert into `vaccine`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="img != null">img,</if>
+            <if test="code != null">code,</if>
+            <if test="name != null">name,</if>
+            <if test="typeId != null">type_id,</if>
+            <if test="produce != null">produce,</if>
+            <if test="dose != null">dose,</if>
+            <if test="purpose != null">purpose,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="img != null">#{img},</if>
+            <if test="code != null">#{code},</if>
+            <if test="name != null">#{name},</if>
+            <if test="typeId != null">#{typeId},</if>
+            <if test="produce != null">#{produce},</if>
+            <if test="dose != null">#{dose},</if>
+            <if test="purpose != null">#{purpose},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Vaccine">
+        update `vaccine`
+        <set>
+            <if test="img != null">
+                img = #{img},
+            </if>
+            <if test="code != null">
+                code = #{code},
+            </if>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="typeId != null">
+                type_id = #{typeId},
+            </if>
+            <if test="produce != null">
+                produce = #{produce},
+            </if>
+            <if test="dose != null">
+                dose = #{dose},
+            </if>
+            <if test="purpose != null">
+                purpose = #{purpose},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

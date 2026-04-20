@@ -1,0 +1,72 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.SuppliesMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Supplies">
+        select supplies.*, supplier_type.name as typeName from `supplies`
+        left join supplier_type on supplies.type_id = supplier_type.id
+        <where>
+            <if test="name != null"> and supplies.name like concat('%', #{name}, '%')</if>
+            <if test="typeName != null"> and supplier_type.name like concat('%', #{typeName}, '%')</if>
+        </where>
+    </select>
+
+    <delete id="deleteById">
+        delete from `supplies`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Supplies" useGeneratedKeys="true">
+        insert into `supplies`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="img != null">img,</if>
+            <if test="content != null">content,</if>
+            <if test="name != null">name,</if>
+            <if test="typeId != null">type_id,</if>
+            <if test="num != null">num,</if>
+            <if test="unit != null">unit,</if>
+            <if test="note != null">note,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="img != null">#{img},</if>
+            <if test="content != null">#{content},</if>
+            <if test="name != null">#{name},</if>
+            <if test="typeId != null">#{typeId},</if>
+            <if test="num != null">#{num},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="note != null">#{note},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Supplies">
+        update `supplies`
+        <set>
+            <if test="img != null">
+                img = #{img},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="typeId != null">
+                type_id = #{typeId},
+            </if>
+            <if test="num != null">
+                num = #{num},
+            </if>
+            <if test="unit != null">
+                unit = #{unit},
+            </if>
+            <if test="note != null">
+                note = #{note},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

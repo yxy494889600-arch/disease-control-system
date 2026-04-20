@@ -1,0 +1,95 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.VaccineApplyMapper">
+
+    <select id="selectAll" resultType="com.example.entity.VaccineApply">
+        select vaccine_apply.*, user.name as userName, vaccine.name as vaccineName, vaccine_address.name as addressName from `vaccine_apply`
+        left join user on vaccine_apply.user_id = user.id
+        left join vaccine on vaccine_apply.vaccine_id = vaccine.id
+        left join vaccine_address on vaccine_apply.address_id = vaccine_address.id
+        <where>
+            <if test="time != null"> and vaccine_apply.time like concat('%', #{time}, '%')</if>
+            <if test="name != null"> and vaccine_apply.name like concat('%', #{name}, '%')</if>
+            <if test="status != null"> and vaccine_apply.status = #{status}</if>
+            <if test="userId != null"> and vaccine_apply.user_id = #{userId}</if>
+        </where>
+    </select>
+
+    <delete id="deleteById">
+        delete from `vaccine_apply`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.VaccineApply" useGeneratedKeys="true">
+        insert into `vaccine_apply`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="vaccineId != null">vaccine_id,</if>
+            <if test="name != null">name,</if>
+            <if test="code != null">code,</if>
+            <if test="phone != null">phone,</if>
+            <if test="reason != null">reason,</if>
+            <if test="addressId != null">address_id,</if>
+            <if test="time != null">time,</if>
+            <if test="status != null">status,</if>
+            <if test="applyName != null">apply_name,</if>
+            <if test="note != null">note,</if>
+            <if test="checkTime != null">check_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="vaccineId != null">#{vaccineId},</if>
+            <if test="name != null">#{name},</if>
+            <if test="code != null">#{code},</if>
+            <if test="phone != null">#{phone},</if>
+            <if test="reason != null">#{reason},</if>
+            <if test="addressId != null">#{addressId},</if>
+            <if test="time != null">#{time},</if>
+            <if test="status != null">#{status},</if>
+            <if test="applyName != null">#{applyName},</if>
+            <if test="note != null">#{note},</if>
+            <if test="checkTime != null">#{checkTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.VaccineApply">
+        update `vaccine_apply`
+        <set>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="code != null">
+                code = #{code},
+            </if>
+            <if test="phone != null">
+                phone = #{phone},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+            <if test="reason != null">
+                reason = #{reason},
+            </if>
+            <if test="addressId != null">
+                address_id = #{addressId},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="applyName != null">
+                apply_name = #{applyName},
+            </if>
+            <if test="note != null">
+                note = #{note},
+            </if>
+            <if test="checkTime != null">
+                check_time = #{checkTime},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

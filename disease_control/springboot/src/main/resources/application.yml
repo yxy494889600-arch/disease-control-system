@@ -1,0 +1,43 @@
+server:
+  port: 9091
+
+# 数据库配置
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+    url: jdbc:mysql://localhost:3306/xm_disease_control?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  ai:
+    openai:
+      api-key: sk-32eaa06db8c449b6b5007cab6a086bbf # 替换为您的DeepSeek API Key，获取地址：https://platform.deepseek.com/api_keys
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+      # 客户端超时配置
+      client:
+        connection-timeout: 10s    # 连接超时10秒
+        read-timeout: 60s          # 读取超时60秒（避免用户等待过久）
+        max-attempts: 2            # 最大重试次数
+
+# 配置mybatis实体和xml映射
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath:mapper/*.xml
+
+fileBaseUrl: http://localhost:${server.port}
+
+# 日志配置
+logging:
+  level:
+    org.springframework.ai: DEBUG        # Spring AI详细日志
+    com.example.controller: DEBUG        # 控制器详细日志
+    org.springframework.web: INFO        # Web请求日志
+    root: INFO                          # 根日志级别

@@ -1,0 +1,78 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.OutwardMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Outward">
+        select outward.*, user.name as userName from `outward`
+        left join user on outward.user_id = user.id
+        <where>
+            <if test="start != null"> and outward.start like concat('%', #{start}, '%')</if>
+            <if test="userName != null"> and user.name like concat('%', #{userName}, '%')</if>
+            <if test="status != null"> and outward.status = #{status}</if>
+            <if test="userId != null"> and outward.user_id = #{userId}</if>
+        </where>
+    </select>
+
+    <delete id="deleteById">
+        delete from `outward`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Outward" useGeneratedKeys="true">
+        insert into `outward`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="start != null">start,</if>
+            <if test="end != null">end,</if>
+            <if test="reason != null">reason,</if>
+            <if test="time != null">time,</if>
+            <if test="status != null">status,</if>
+            <if test="checkName != null">check_name,</if>
+            <if test="note != null">note,</if>
+            <if test="checkTime != null">check_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="start != null">#{start},</if>
+            <if test="end != null">#{end},</if>
+            <if test="reason != null">#{reason},</if>
+            <if test="time != null">#{time},</if>
+            <if test="status != null">#{status},</if>
+            <if test="checkName != null">#{checkName},</if>
+            <if test="note != null">#{note},</if>
+            <if test="checkTime != null">#{checkTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Outward">
+        update `outward`
+        <set>
+            <if test="start != null">
+                start = #{start},
+            </if>
+            <if test="end != null">
+                end = #{end},
+            </if>
+            <if test="reason != null">
+                reason = #{reason},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="checkName != null">
+                check_name = #{checkName},
+            </if>
+            <if test="note != null">
+                note = #{note},
+            </if>
+            <if test="checkTime != null">
+                check_time = #{checkTime},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

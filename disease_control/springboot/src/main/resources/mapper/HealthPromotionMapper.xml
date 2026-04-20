@@ -1,0 +1,59 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.HealthPromotionMapper">
+
+    <select id="selectAll" resultType="com.example.entity.HealthPromotion">
+        select * from `health_promotion`
+        <where>
+            <if test="title != null"> and title like concat('%', #{title}, '%')</if>
+        </where>
+    </select>
+
+    <delete id="deleteById">
+        delete from `health_promotion`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.HealthPromotion" useGeneratedKeys="true">
+        insert into `health_promotion`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="title != null">title,</if>
+            <if test="content != null">content,</if>
+            <if test="time != null">time,</if>
+            <if test="img != null">img,</if>
+            <if test="username != null">username,</if>
+            <if test="num != null">num,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="title != null">#{title},</if>
+            <if test="content != null">#{content},</if>
+            <if test="time != null">#{time},</if>
+            <if test="img != null">#{img},</if>
+            <if test="username != null">#{username},</if>
+            <if test="num != null">#{num},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.HealthPromotion">
+        update `health_promotion`
+        <set>
+            <if test="title != null">
+                title = #{title},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="img != null">
+                img = #{img},
+            </if>
+            <if test="num != null">
+                num = #{num},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

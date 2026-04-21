@@ -173,8 +173,7 @@ cp disease_control/springboot/src/main/resources/application.yml \
 ### **解决方案C：立即修复（推荐）**
 ```bash
 # 1. 备份当前配置
-cp disease_control/springboot/src/main/resources/application.yml \
-   disease_control/springboot/src/main/resources/application.yml.backup
+copy .  \disease_control\springboot\src\main\resources\application.yml .\disease_control\springboot\src\main\resources\application.yml.backup
 
 # 2. 编辑application.yml，将api-key替换为占位符
 # 原内容：api-key: sk-32eaa06db8c449b6b5007cab6a086bbf

@@ -12,7 +12,7 @@ AI问答请求超时（90秒），错误信息：
 ```bash
 # 替换 YOUR_API_KEY 为实际的API密钥
 curl -X GET "https://api.deepseek.com/v1/models" \
-  -H "Authorization: Bearer sk-32eaa06db8c449b6b5007cab6a086bbf" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json"
 ```
 
@@ -41,7 +41,7 @@ curl -I https://api.deepseek.com/v1/models
 spring:
   ai:
     openai:
-      api-key: sk-32eaa06db8c449b6b5007cab6a086bbf # ← 检查这里
+      api-key: sk-XXXXXXXXXXXXXXXXXXXXXXXXXXX # ← 检查这里
       base-url: https://api.deepseek.com
       chat:
         options:

@@ -14,7 +14,7 @@ import java.util.Collections;
 public class ApiTester {
 
     private static final Logger log = LoggerFactory.getLogger(ApiTester.class);
-    private static final String API_KEY = "sk-32eaa06db8c449b6b5007cab6a086bbf";
+    private static final String API_KEY = System.getenv("DEEPSEEK_API_KEY");
     private static final String BASE_URL = "https://api.deepseek.com";
 
     /**
@@ -22,6 +22,12 @@ public class ApiTester {
      */
     public static void testApiKey() {
         log.info("开始测试DeepSeek API密钥...");
+
+        // 检查API密钥
+        if (API_KEY == null || API_KEY.trim().isEmpty()) {
+            log.error("API密钥未设置，无法测试");
+            return;
+        }
 
         RestTemplate restTemplate = new RestTemplate();
         HttpHeaders headers = new HttpHeaders();
@@ -62,6 +68,12 @@ public class ApiTester {
      */
     public static void testChat() {
         log.info("开始测试DeepSeek聊天接口...");
+
+        // 检查API密钥
+        if (API_KEY == null || API_KEY.trim().isEmpty()) {
+            log.error("API密钥未设置，无法测试");
+            return;
+        }
 
         RestTemplate restTemplate = new RestTemplate();
         HttpHeaders headers = new HttpHeaders();
@@ -149,6 +161,17 @@ public class ApiTester {
     public static void main(String[] args) {
         log.info("=== DeepSeek API 诊断工具 ===");
         log.info("API端点: {}", BASE_URL);
+
+        // 检查API密钥是否设置
+        if (API_KEY == null || API_KEY.trim().isEmpty()) {
+            log.error("❌ DEEPSEEK_API_KEY环境变量未设置！");
+            log.error("请设置环境变量：");
+            log.error("Windows: set DEEPSEEK_API_KEY=your-api-key");
+            log.error("Linux/macOS: export DEEPSEEK_API_KEY=your-api-key");
+            log.error("或者在运行前设置：DEEPSEEK_API_KEY=your-api-key java ApiTester");
+            return;
+        }
+
         log.info("API密钥（前8位）: {}...", API_KEY.substring(0, Math.min(8, API_KEY.length())));
 
         testApiKey();

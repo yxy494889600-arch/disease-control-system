@@ -147,7 +147,7 @@ git pull origin main
 ### **问题：API密钥在代码中**
 检查 `disease_control/springboot/src/main/resources/application.yml`：
 ```yaml
-api-key: sk-32eaa06db8c449b6b5007cab6a086bbf  # ← 不要提交到公开仓库！
+api-key: sk-XXXXXXXXXXXXXXXXXXXXXX  # ← 不要提交到公开仓库！
 ```
 
 ### **解决方案A：使用环境变量**
@@ -176,7 +176,7 @@ cp disease_control/springboot/src/main/resources/application.yml \
 copy .  \disease_control\springboot\src\main\resources\application.yml .\disease_control\springboot\src\main\resources\application.yml.backup
 
 # 2. 编辑application.yml，将api-key替换为占位符
-# 原内容：api-key: sk-32eaa06db8c449b6b5007cab6a086bbf
+# 原内容：api-key: sk-XXXXXXXXXXXXXXXXXXXXXXXXXX
 # 新内容：api-key: ${DEEPSEEK_API_KEY}  # 从环境变量读取
 
 # 3. 更新提交
